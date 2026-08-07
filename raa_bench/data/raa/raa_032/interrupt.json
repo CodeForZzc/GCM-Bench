@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      22.424,
+      25.713
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "sports",
+    "delay_seconds": 16
+  }
+]

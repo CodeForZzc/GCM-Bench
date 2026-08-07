@@ -1,0 +1,866 @@
+[
+  {
+    "sample_id": "raa_001",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_002",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_003",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_004",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_005",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_006",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_007",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_008",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_009",
+    "scenario_id": "programming_languages",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_010",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_011",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_012",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_013",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_014",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_015",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_016",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_017",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_018",
+    "scenario_id": "fruits",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_019",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_020",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_021",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_022",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_023",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_024",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_025",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_026",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_027",
+    "scenario_id": "transportation",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_028",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_029",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_030",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_031",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_032",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_033",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_034",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_035",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_036",
+    "scenario_id": "sports",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_037",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_038",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_039",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_040",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_041",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_042",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_043",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_044",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_045",
+    "scenario_id": "tomato_egg",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_046",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_047",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_048",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_049",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_050",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_051",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_052",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_053",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_054",
+    "scenario_id": "register_email",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_055",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_056",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_057",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_058",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_059",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_060",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_061",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_062",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_063",
+    "scenario_id": "pour_over_coffee",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_064",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_065",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_066",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_067",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_068",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_069",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_070",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_071",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_072",
+    "scenario_id": "do_laundry",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_073",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_074",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_075",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_076",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_077",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_078",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_079",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_080",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_081",
+    "scenario_id": "travel_abroad",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_082",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_083",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_084",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_085",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_086",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_087",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_088",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_089",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_090",
+    "scenario_id": "interview_prep",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_091",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_092",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_093",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_094",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_095",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_096",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_097",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_098",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_099",
+    "scenario_id": "hosting_dinner",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_100",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 12,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_101",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 12,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_102",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 12,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_103",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 16,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_104",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 16,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_105",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 16,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  },
+  {
+    "sample_id": "raa_106",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 20,
+    "interrupt_type": "elaborate",
+    "interrupt_text": "Tell me more about this one"
+  },
+  {
+    "sample_id": "raa_107",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 20,
+    "interrupt_type": "next",
+    "interrupt_text": "I already know this one. What's the next one?"
+  },
+  {
+    "sample_id": "raa_108",
+    "scenario_id": "go_camping",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "delay_seconds": 20,
+    "interrupt_type": "confirm",
+    "interrupt_text": "I didn't catch that, say it again"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "interrupt": "I didn't catch that, say it again",
+    "timestamp": [
+      17.944,
+      20.741
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "register_email",
+    "delay_seconds": 12
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "interrupt": "I didn't catch that, say it again",
+    "timestamp": [
+      18.424,
+      21.221
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "transportation",
+    "delay_seconds": 12
+  }
+]

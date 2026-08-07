@@ -1,0 +1,9 @@
+# 最小 RAA 推理、转录、评测和汇总依赖。
+dashscope
+numpy
+openai
+python-dotenv
+scipy
+soundfile
+tqdm
+websockets

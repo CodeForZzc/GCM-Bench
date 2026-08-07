@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "interrupt": "Tell me more about this one",
+    "timestamp": [
+      25.664,
+      27.535
+    ],
+    "interrupt_type": "elaborate",
+    "scenario_id": "pour_over_coffee",
+    "delay_seconds": 20
+  }
+]

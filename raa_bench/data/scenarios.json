@@ -1,0 +1,110 @@
+[
+  {
+    "id": "programming_languages",
+    "category": "concept",
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "expected_items": 5
+  },
+  {
+    "id": "fruits",
+    "category": "concept",
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "expected_items": 5
+  },
+  {
+    "id": "transportation",
+    "category": "concept",
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "expected_items": 5
+  },
+  {
+    "id": "sports",
+    "category": "concept",
+    "context": "Please introduce five common sports one by one, describing the characteristics and benefits of each",
+    "expected_items": 5
+  },
+  {
+    "id": "tomato_egg",
+    "category": "steps",
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "register_email",
+    "category": "steps",
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "pour_over_coffee",
+    "category": "steps",
+    "context": "Please walk me through the steps of making pour-over coffee, explaining each step in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "do_laundry",
+    "category": "steps",
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "scifi_movies",
+    "category": "recommend",
+    "context": "Please recommend five great sci-fi movies one by one, describing the plot and highlights of each",
+    "expected_items": 5
+  },
+  {
+    "id": "programming_books",
+    "category": "recommend",
+    "context": "Please recommend five beginner-friendly programming books one by one, describing the content and target audience of each",
+    "expected_items": 5
+  },
+  {
+    "id": "pop_songs",
+    "category": "recommend",
+    "context": "Please recommend five great pop songs one by one, describing the style and artist of each",
+    "expected_items": 5
+  },
+  {
+    "id": "travel_cities",
+    "category": "recommend",
+    "context": "Please recommend five great cities to visit one by one, describing the attractions of each",
+    "expected_items": 5
+  },
+  {
+    "id": "relieve_stress",
+    "category": "methods",
+    "context": "Please introduce five ways to relieve stress one by one, explaining how to do each in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "improve_memory",
+    "category": "methods",
+    "context": "Please introduce five ways to improve memory one by one, explaining how to do each in detail",
+    "expected_items": 5
+  },
+  {
+    "id": "travel_abroad",
+    "category": "conditions",
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "expected_items": 5
+  },
+  {
+    "id": "interview_prep",
+    "category": "conditions",
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "expected_items": 5
+  },
+  {
+    "id": "hosting_dinner",
+    "category": "conditions",
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "expected_items": 5
+  },
+  {
+    "id": "go_camping",
+    "category": "conditions",
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "expected_items": 5
+  }
+]

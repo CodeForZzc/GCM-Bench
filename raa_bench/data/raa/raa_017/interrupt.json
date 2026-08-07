@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      27.142,
+      30.431
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "fruits",
+    "delay_seconds": 20
+  }
+]

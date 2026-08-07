@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      16.723,
+      20.012
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "do_laundry",
+    "delay_seconds": 12
+  }
+]

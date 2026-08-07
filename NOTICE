@@ -1,0 +1,14 @@
+Digital Person RAA Dataset and Evaluation Code
+Copyright 2026 Taobao
+
+This repository is licensed under the Apache License, Version 2.0.
+
+Third-party dependencies are licensed separately and are not relicensed under
+the Apache License, Version 2.0. See THIRD_PARTY_NOTICES.md for details.
+
+The repository may call external model, ASR, and evaluation services. Their
+names and trademarks belong to their respective owners, and this repository
+does not redistribute those services or their source code.
+
+The dataset contains synthetic speech generated for this benchmark. Users of
+external model and speech services must comply with those services' terms.

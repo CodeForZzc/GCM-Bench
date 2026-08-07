@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "interrupt": "I didn't catch that, say it again",
+    "timestamp": [
+      17.511,
+      20.308
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "tomato_egg",
+    "delay_seconds": 12
+  }
+]

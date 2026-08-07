@@ -1,0 +1,13 @@
+[
+  {
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "interrupt": "I didn't catch that, say it again",
+    "timestamp": [
+      18.584,
+      21.381
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "interview_prep",
+    "delay_seconds": 12
+  }
+]
