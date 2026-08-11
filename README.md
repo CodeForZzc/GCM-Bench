@@ -1,25 +1,27 @@
 # RAA Dataset and Evaluation
 
-RAA（Referent Anchoring Accuracy）用于评测全双工语音模型在列举式回答被用户打断后，能否将后续响应锚定到用户实际听到的内容项。
+[English](README.md) | [简体中文](README_zh-CN.md)
 
-本仓库提供：
+RAA (Referent Anchoring Accuracy) evaluates whether a full-duplex speech model can anchor its follow-up response to the item the user actually heard after interrupting a list-style answer.
 
-- 108 条合成语音评测输入及打断元数据；
-- Baseline 与 P1 已播放音频上下文注入推理代码；
-- ASR 转录、RAA Judge 与离线数据完整性校验代码；
-- 数据构建脚本和复现说明。
+This repository provides:
 
-## 目录
+- 108 synthetic speech evaluation inputs with interruption metadata;
+- Baseline inference and P1 played-audio context injection implementations;
+- ASR transcription, RAA Judge, and offline data-integrity validation tools;
+- Dataset construction scripts and reproduction instructions.
+
+## Repository Structure
 
 ```text
 raa_bench/
-  data/                         # 108 条 RAA 数据与元数据
-  scripts/                      # 最小推理与评测链路
-  .env.example                  # 外部服务配置模板
+  data/                         # 108 RAA samples and their metadata
+  scripts/                      # Minimal inference and evaluation pipeline
+  .env.example                  # External service configuration template
   requirements.txt
 ```
 
-## 快速开始
+## Quick Start
 
 ```bash
 python -m venv .venv
@@ -28,22 +30,22 @@ pip install -r raa_bench/requirements.txt
 cp raa_bench/.env.example raa_bench/.env
 ```
 
-先进行无需网络和密钥的数据检查：
+First, run the data validation, which requires neither network access nor API keys:
 
 ```bash
 python raa_bench/scripts/validate_open_source_data.py
 ```
 
-详细的端到端运行方法见 [raa_bench/README.md](raa_bench/README.md)，数据格式见 [raa_bench/data/README.md](raa_bench/data/README.md)。
+See [raa_bench/README.md](raa_bench/README.md) for the complete end-to-end workflow and [raa_bench/data/README.md](raa_bench/data/README.md) for the data format.
 
-## 数据规模
+## Dataset Size
 
-数据集包含 108 条样本，由 12 个选定场景、3 个打断延迟（12/16/20 秒）和 3 类打断意图（`elaborate`、`next`、`confirm`）组合而成。每条样本包含 16kHz 单声道 `input.wav` 和 `interrupt.json`。
+The dataset contains 108 samples, combining 12 selected scenarios, three interruption delays (12, 16, and 20 seconds), and three interruption intents (`elaborate`, `next`, and `confirm`). Each sample includes a 16 kHz mono `input.wav` file and an `interrupt.json` metadata file.
 
-## 外部服务
+## External Services
 
-端到端推理、TTS、ASR 和 Judge 默认使用 DashScope/Qwen 服务。使用者需要自行申请密钥、承担调用成本并遵守对应服务条款。离线数据校验不调用外部服务。
+The end-to-end inference, TTS, ASR, and Judge pipeline uses DashScope/Qwen services by default. Users must obtain their own API keys, cover any usage costs, and comply with the applicable service terms. Offline data validation does not call any external service.
 
 ## License
 
-代码和数据采用 [Apache License 2.0](LICENSE)，版权主体为 Taobao。
+The code and data are licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Taobao.
