@@ -83,27 +83,64 @@ def summarize_gcm(evaluations, manifest):
 
 
 def summarize_human(rows):
-    if len(rows) != 96 or len({(row["sample_id"], row["condition"]) for row in rows}) != 96:
-        raise ValueError("Expected 96 distinct human evaluation rows")
-    same = sum(row["r1"] == row["r2"] for row in rows)
-    r1 = Counter(row["r1"] for row in rows)
-    r2 = Counter(row["r2"] for row in rows)
-    n = len(rows)
-    chance = sum(r1[k] * r2[k] for k in r1) / n**2
-    return {
-        **{
-            reviewer: {
-                **{arm: sum(row[reviewer] for row in rows if row["condition"] == arm)
-                   for arm in ("baseline", "pace")},
-                **({"agreement_with_automatic": sum(row[reviewer] == row["automatic"] for row in rows)}
-                   if reviewer != "automatic" else {}),
-            }
-            for reviewer in ("automatic", "r1", "r2")
-        },
-        "agreement": same,
-        "recordings": n,
-        "kappa": round((same / n - chance) / (1 - chance), 3),
+    arms = ("baseline", "pace")
+    sample_ids = [{row["sample_id"] for row in rows if row["condition"] == arm} for arm in arms]
+    if len(rows) != 96 or len(sample_ids[0]) != 48 or sample_ids[0] != sample_ids[1]:
+        raise ValueError("Expected 48 distinct human evaluation pairs")
+
+    reviewers = ("r1", "r2")
+    if any("r3" in row or "r4" in row for row in rows):
+        reviewers += ("r3", "r4")
+    evaluators = ("automatic", *reviewers)
+    if any(type(row.get(evaluator)) is not bool for row in rows for evaluator in evaluators):
+        raise ValueError("Expected a boolean label for each evaluator on every recording")
+
+    result = {
+        reviewer: {
+            **{arm: sum(row[reviewer] for row in rows if row["condition"] == arm) for arm in arms},
+            **({"agreement_with_automatic": sum(row[reviewer] == row["automatic"] for row in rows)}
+               if reviewer != "automatic" else {}),
+        }
+        for reviewer in evaluators
     }
+    n = len(rows)
+    if len(reviewers) == 2:
+        same = sum(row["r1"] == row["r2"] for row in rows)
+        r1 = Counter(row["r1"] for row in rows)
+        r2 = Counter(row["r2"] for row in rows)
+        chance = sum(r1[k] * r2[k] for k in r1) / n**2
+        result.update(agreement=same, recordings=n, kappa=round((same / n - chance) / (1 - chance), 3)
+                      if chance < 1 else None)
+        return result
+
+    votes = [sum(row[reviewer] for reviewer in reviewers) for row in rows]
+    unanimous = sum(count in (0, 4) for count in votes)
+    observed = sum(count * (count - 1) + (4 - count) * (3 - count) for count in votes) / (12 * n)
+    success_rate = sum(votes) / (4 * n)
+    chance = success_rate**2 + (1 - success_rate)**2
+    result.update(
+        agreement=unanimous, recordings=n, kappa_method="fleiss",
+        kappa=round((observed - chance) / (1 - chance), 3) if chance < 1 else None,
+    )
+
+    majority = {arm: {} for arm in arms}
+    auto_agreement = 0
+    for row, count in zip(rows, votes):
+        if count == 2:
+            continue
+        success = count >= 3
+        majority[row["condition"]][row["sample_id"]] = success
+        auto_agreement += success == row["automatic"]
+    resolved = sum(len(items) for items in majority.values())
+    paired = majority["baseline"].keys() & majority["pace"].keys()
+    baseline = sum(majority["baseline"][sample] for sample in paired)
+    pace = sum(majority["pace"][sample] for sample in paired)
+    result["majority"] = {
+        "recordings": resolved, "ties": n - resolved, "agreement_with_automatic": auto_agreement,
+        "paired": {"pairs": len(paired), "baseline": baseline, "pace": pace,
+                   "gain_pp": round(100 * (pace - baseline) / len(paired), 2) if paired else None},
+    }
+    return result
 
 
 def paired_interval(values):

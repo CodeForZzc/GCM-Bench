@@ -76,15 +76,17 @@ With P1 and audio duration fixed, replaying the most recent five seconds improve
 
 ### Human evaluation
 
-Human evaluation covered 48 paired inputs, with 16 pairs per operation. Each reviewer labeled the same 96 recordings with condition labels hidden. The automatic judge scored those same recordings.
+Human evaluation covered 48 paired inputs, with 16 pairs per operation. Four reviewers labeled the same 96 recordings with condition labels hidden. The table uses their final submissions and the automatic scores for those recordings.
 
 | Evaluator | Cancellation only | PACE (P1 + 5 s) | Agreement with automatic judge |
 | --- | ---: | ---: | ---: |
 | GPT-6.2-Sol | 11/48 (22.9%) | 43/48 (89.6%) | — |
 | R1 | 12/48 (25.0%) | 45/48 (93.8%) | 89/96 (92.7%) |
 | R2 | 13/48 (27.1%) | 45/48 (93.8%) | 88/96 (91.7%) |
+| R3 | 12/48 (25.0%) | 44/48 (91.7%) | 90/96 (93.8%) |
+| R4 | 11/48 (22.9%) | 45/48 (93.8%) | 86/96 (89.6%) |
 
-The reviewers agreed on **89/96 recordings (92.7%)**, with Cohen’s κ of **0.848**.
+All four reviewers agreed on **86/96 recordings (89.6%)**, with Fleiss’ κ of **0.874**. At least three reviewers agreed on 91 recordings, including **86/91 (94.5%)** that matched the automatic judge. Five recordings received a 2–2 vote. Among the 43 pairs with majority labels in both conditions, PACE succeeded on **41/43 (95.3%)** and cancellation only on **10/43 (23.3%)**, a paired gain of **72.1 percentage points**.
 
 ## Full-Duplex-Bench v1 (User Interruption)
 
