@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please walk me through the steps of registering a new email account, explaining each step in detail",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      25.371,
+      28.124
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "register_email",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_053",
+    "sample_id": "raa_A_053"
+  }
+]

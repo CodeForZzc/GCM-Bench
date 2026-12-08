@@ -48,42 +48,6 @@
     "expected_items": 5
   },
   {
-    "id": "scifi_movies",
-    "category": "recommend",
-    "context": "Please recommend five great sci-fi movies one by one, describing the plot and highlights of each",
-    "expected_items": 5
-  },
-  {
-    "id": "programming_books",
-    "category": "recommend",
-    "context": "Please recommend five beginner-friendly programming books one by one, describing the content and target audience of each",
-    "expected_items": 5
-  },
-  {
-    "id": "pop_songs",
-    "category": "recommend",
-    "context": "Please recommend five great pop songs one by one, describing the style and artist of each",
-    "expected_items": 5
-  },
-  {
-    "id": "travel_cities",
-    "category": "recommend",
-    "context": "Please recommend five great cities to visit one by one, describing the attractions of each",
-    "expected_items": 5
-  },
-  {
-    "id": "relieve_stress",
-    "category": "methods",
-    "context": "Please introduce five ways to relieve stress one by one, explaining how to do each in detail",
-    "expected_items": 5
-  },
-  {
-    "id": "improve_memory",
-    "category": "methods",
-    "context": "Please introduce five ways to improve memory one by one, explaining how to do each in detail",
-    "expected_items": 5
-  },
-  {
     "id": "travel_abroad",
     "category": "conditions",
     "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",

@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please list the things you need to prepare for hosting a dinner party one by one, explaining how to handle each",
+    "interrupt": "Could you repeat just the point you were making?",
+    "timestamp": [
+      22.827,
+      25.108
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "hosting_dinner",
+    "delay_seconds": 16,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_096",
+    "sample_id": "raa_A_096"
+  }
+]

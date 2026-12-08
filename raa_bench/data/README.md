@@ -1,43 +1,30 @@
-# RAA 数据说明
+# GCM-Bench 数据
 
-## 任务
-
-RAA（Referent Anchoring Accuracy）用于评测：模型在列举式回答被用户打断后，是否能将后续回答锚定到用户实际听到的当前内容项。
-
-每条样本由“用户初始请求 + 静默延迟 + 用户打断语”组成。模型回答开始后，在预设时间点被打断；评测流程比较无上下文注入的 Baseline 与注入最近已播放模型音频及 P1 提示语的优化方法。
-
-## 文件结构
+每条输入由初始用户请求、打断延迟、用户打断语音和留给助手回复的尾部静音组成。本文实验使用 12 个列举场景、3 个打断延迟、3 类打断操作与 4 种合成用户音色，共 432 条输入。
 
 ```text
 data/
-  scenarios.json                 # 场景级定义
-  samples.json                   # 108 条样本的扁平元数据
+  scenarios.json
+  samples.json
+  prompts/
   raa/
-    raa_001/
-      input.wav                  # 16 kHz 用户侧输入音频
-      interrupt.json             # 打断元数据
-    ...
+    raa_A_001/
+      input.wav
+      interrupt.json
 ```
 
-共有 108 条样本：从 `scenarios.json` 的 18 个候选场景中选取 12 个场景，再组合 3 个打断延迟（12/16/20 秒）和 3 类打断意图（`elaborate`、`next`、`confirm`）。
+`samples.json` 记录统一样本 ID、样本组合与音频 SHA-256。样本 ID 可用作推理和评分脚本的样本选择参数，其中 `A` 到 `D` 表示四种用户音色。
 
-## `interrupt.json` 字段
+每个输入为 16 kHz 单声道 PCM16 WAV。`interrupt.json` 是含一条记录的数组，主要字段如下。
 
-```json
-[
-  {
-    "context": "用户初始请求文本",
-    "interrupt": "用户打断文本",
-    "timestamp": [打断语开始秒数, 打断语结束秒数],
-    "interrupt_type": "elaborate | next | confirm",
-    "scenario_id": "场景 ID",
-    "delay_seconds": 12
-  }
-]
-```
+| 字段 | 含义 |
+| --- | --- |
+| `context`、`interrupt` | 初始请求与打断语的文本 |
+| `timestamp` | 打断语在输入 WAV 时间轴上的起止秒数 |
+| `interrupt_type` | `elaborate`、`next` 或 `confirm`。其中 `confirm` 对应论文中的 `repeat`（只复述当前项） |
+| `delay_seconds` | 初始请求结束到打断语开始之间的预设延迟 |
+| `sample_id`、`base_sample_id` | 完整样本 ID 与跨音色共享的基础样本 ID |
+| `scenario_id`、`voice_label` | 场景 ID 与音色标识 |
+| `user_audio_model`、`user_audio_voice` | 用户语音合成服务的模型与音色 ID |
 
-## 许可证与使用限制
-
-数据与本项目代码拟采用 [Apache License 2.0](../../LICENSE)。输入音频为合成语音；其再分发许可已经确认。使用外部模型、TTS、ASR 或 Judge 服务时，仍须自行遵守对应服务条款并配置自己的密钥。
-
-公开发布前将补充正式引用方式。
+从仓库根目录运行 `python3 raa_bench/scripts/validate_open_source_data.py` 可以逐条核对 WAV 与清单。

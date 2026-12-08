@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please walk me through the steps of making scrambled eggs with tomatoes, explaining each step in detail",
+    "interrupt": "Could you repeat just the point you were making?",
+    "timestamp": [
+      21.734,
+      24.014
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "tomato_egg",
+    "delay_seconds": 16,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_042",
+    "sample_id": "raa_A_042"
+  }
+]

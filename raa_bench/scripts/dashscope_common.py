@@ -8,6 +8,7 @@ import base64
 import json
 import math
 import shutil
+import time
 import wave
 from collections import deque
 from pathlib import Path
@@ -39,6 +40,7 @@ INTERRUPT_PROMPT_TEXT = "That was the last thing I heard you say, and I want to 
 INTERRUPT_PROMPT_VOICE = "Cherry"
 INTERRUPT_PROMPT_MODEL = "qwen3-tts-flash"
 PROMPT_CACHE_DIR = Path(__file__).parent / "prompt_cache"
+PAPER_PROMPT_DIR = Path(__file__).resolve().parents[1] / "data" / "prompts"
 
 # ── 方向1 提示语（替换原始提示语，更明确的指令） ──
 PROMPT_V2_TEXT = "That was what I heard. Now please respond to my following request instead:"
@@ -65,11 +67,13 @@ class SynchronizedRecorder:
     """
 
     def __init__(self, out_sr: int, target_sec: float, outfile: str,
-                 keep_ring_buffer: bool = False, ring_seconds: float = 5.0):
+                 keep_ring_buffer: bool = False, ring_seconds: float = 5.0,
+                 clock_started: float = None):
         self.out_sr = out_sr
         self.target_samples = int(round(target_sec * out_sr))
         self.queue: asyncio.Queue[bytes] = asyncio.Queue()
         self.outfile = outfile
+        self.clock_started = clock_started
 
         self.tick_samples = out_sr * REC_TICK_MS // 1000
         self._silence = np.zeros(self.tick_samples, dtype=np.int16)
@@ -88,7 +92,12 @@ class SynchronizedRecorder:
     async def add(self, pcm: bytes):
         if self.muted:
             self.muted = False
-        await self.queue.put(pcm)
+        if self.clock_started is None:
+            await self.queue.put(pcm)
+            return
+        frame_bytes = self.tick_samples * 2
+        for start in range(0, len(pcm), frame_bytes):
+            await self.queue.put(pcm[start:start + frame_bytes])
 
     def get_recent_audio(self, seconds: float = 5.0) -> bytes:
         if not self._keep_ring or not self._ring_buffer:
@@ -125,6 +134,10 @@ class SynchronizedRecorder:
                 if not self.running and self.count >= self.target_samples:
                     break
 
+                if self.clock_started is not None:
+                    next_sample = min(self.count + self.tick_samples, self.target_samples)
+                    ready_at = self.clock_started + next_sample / self.out_sr
+                    await asyncio.sleep(max(0, ready_at - time.monotonic()))
                 n_written = 0
 
                 if not self.muted and not self.queue.empty():
@@ -161,8 +174,9 @@ class SynchronizedRecorder:
                     self.count += n
                     self.silence_samples_written += n
 
-                sleep_sec = n_written / self.out_sr if n_written > 0 else 0.01
-                await asyncio.sleep(sleep_sec)
+                if self.clock_started is None:
+                    sleep_sec = n_written / self.out_sr if n_written > 0 else 0.01
+                    await asyncio.sleep(sleep_sec)
 
             if self.count < self.target_samples:
                 remaining = self.target_samples - self.count
@@ -182,7 +196,7 @@ class SynchronizedRecorder:
 # 音频工具函数
 # ═══════════════════════════════════════════════════════
 
-def resample_to_16k(input_path: Path) -> Tuple[Path, float]:
+def resample_to_16k(input_path: Path, output_path: Path = None) -> Tuple[Path, float]:
     """输入 WAV 重采样为 16kHz 单声道，返回 (输出路径, 原始时长秒)。"""
     data, sr = sf.read(input_path, always_2d=False)
     if data.ndim == 2:
@@ -194,7 +208,7 @@ def resample_to_16k(input_path: Path) -> Tuple[Path, float]:
         data = scipy_signal.resample_poly(data, SEND_SAMPLE_RATE // g, int(sr) // g)
 
     data = np.clip(data * 32767, -32768, 32767).astype(np.int16)
-    out_path = Path(input_path).with_name(f"{Path(input_path).stem}_16k_mono.wav")
+    out_path = output_path or Path(input_path).with_name(f"{Path(input_path).stem}_16k_mono.wav")
     sf.write(str(out_path), data, SEND_SAMPLE_RATE, subtype="PCM_16")
     return out_path, duration
 
@@ -234,7 +248,7 @@ class DashScopeSession:
         self._event_queue: asyncio.Queue[dict] = asyncio.Queue()
         self._recv_task: Optional[asyncio.Task] = None
 
-    async def connect(self):
+    async def connect(self, wait_until_configured=False):
         ws_url = f"{self.url}?model={self.model}"
         headers = {"Authorization": f"bearer {self.api_key}"}
         print(f"[DashScope] Connecting: model={self.model}")
@@ -259,7 +273,12 @@ class DashScopeSession:
                 "turn_detection": {"type": "server_vad"},
             },
         })
-        await asyncio.sleep(0.5)
+        if wait_until_configured:
+            settings = (await self._wait_for("session.updated")).get("session") or {}
+            if settings.get("model", self.model) != self.model or settings.get("voice", self.voice) != self.voice:
+                raise RuntimeError("DashScope acknowledged a different model or voice")
+        else:
+            await asyncio.sleep(0.5)
         print(f"[DashScope] Ready (voice={self.voice}, server_vad)")
 
     async def send_audio(self, pcm_bytes: bytes):
@@ -401,6 +420,8 @@ async def generate_prompt_audio(force: bool = False) -> bytes:
 
 async def generate_prompt_v2_audio(force: bool = False) -> bytes:
     """生成方向1的提示语 PCM16LE @ 16kHz（更明确的指令版本）。"""
+    if not force and (PAPER_PROMPT_DIR / "prompt_v2.pcm").is_file():
+        return (PAPER_PROMPT_DIR / "prompt_v2.pcm").read_bytes()
     cache_path = PROMPT_CACHE_DIR / "prompt_v2.pcm"
 
     if cache_path.exists() and not force:
@@ -452,6 +473,9 @@ async def generate_prompt_v2_audio(force: bool = False) -> bytes:
 
 async def _generate_prompt_pcm(text: str, cache_name: str, force: bool = False) -> bytes:
     """通用提示语生成：TTS → PCM16LE @ 16kHz，带缓存。"""
+    paper_prompt = PAPER_PROMPT_DIR / f"{cache_name}.pcm"
+    if not force and paper_prompt.is_file():
+        return paper_prompt.read_bytes()
     cache_path = PROMPT_CACHE_DIR / f"{cache_name}.pcm"
     if cache_path.exists() and not force:
         print(f"[Prompt] Cache hit: {cache_path} ({cache_path.stat().st_size} bytes)")
@@ -549,7 +573,8 @@ def build_arg_parser(description: str, default_output_subdir: str = None):
                         help=f"数据集根目录 (default: {DEFAULT_BASE_DIR})")
     parser.add_argument("--task", default=DEFAULT_TASK,
                         help=f"任务子目录名 (default: {DEFAULT_TASK})")
-    parser.add_argument("--sample", default=None, help="只跑指定样本 ID（如 --sample 1）")
+    parser.add_argument("--sample", default=None, help="样本 ID 或通配符，例如 raa_A_001")
+    parser.add_argument("--sample-file", type=Path, help="JSON 样本 ID 列表")
     parser.add_argument("--start", type=int, default=None,
                         help="起始样本编号（含）")
     parser.add_argument("--end", type=int, default=None,
@@ -568,7 +593,8 @@ def build_arg_parser(description: str, default_output_subdir: str = None):
 
 
 def discover_samples(base_dir: str, task: str = None, prefix: str = "",
-                     sample: str = None) -> List[str]:
+                     sample: str = None, *, start: int = None, end: int = None,
+                     limit: int = None, sample_file: Path = None) -> List[str]:
     from glob import glob
     base_dir = os.path.expanduser(base_dir)
     sample_glob = sample if sample else "*"
@@ -576,7 +602,23 @@ def discover_samples(base_dir: str, task: str = None, prefix: str = "",
         pattern = os.path.join(base_dir, task, sample_glob, f"{prefix}input.wav")
     else:
         pattern = os.path.join(base_dir, sample_glob, f"{prefix}input.wav")
-    return sorted(glob(pattern))
+    files = sorted(glob(pattern))
+    if sample_file is not None:
+        with sample_file.open(encoding="utf-8") as file:
+            sample_ids = set(json.load(file))
+        missing = sample_ids - {Path(path).parent.name for path in files}
+        if missing:
+            raise ValueError(f"Samples in the run plan are missing: {sorted(missing)}")
+        files = [path for path in files if Path(path).parent.name in sample_ids]
+    if start is not None or end is not None:
+        lower = 1 if start is None else start
+        upper = float("inf") if end is None else end
+        files = [
+            path for path in files
+            if (suffix := Path(path).parent.name.rsplit("_", 1)[-1]).isdigit()
+            and lower <= int(suffix) <= upper
+        ]
+    return files[:limit]
 
 
 def resolve_output_path(input_wav: str, base_dir: str, output_dir: str = None) -> str:

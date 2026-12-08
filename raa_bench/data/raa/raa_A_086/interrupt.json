@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please list the things you need to prepare before a job interview one by one, explaining how to do each",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      21.922,
+      24.675
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "interview_prep",
+    "delay_seconds": 16,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_086",
+    "sample_id": "raa_A_086"
+  }
+]

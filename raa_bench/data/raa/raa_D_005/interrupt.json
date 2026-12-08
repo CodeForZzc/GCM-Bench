@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please introduce five common programming languages one by one, describing the features and use cases of each",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      23.223,
+      25.399
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "programming_languages",
+    "delay_seconds": 16,
+    "voice_label": "D",
+    "user_audio_voice": "qwen-audio-3.0-tts-plus-longyingqinglin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_005",
+    "sample_id": "raa_D_005"
+  }
+]

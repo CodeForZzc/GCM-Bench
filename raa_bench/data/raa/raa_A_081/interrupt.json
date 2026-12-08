@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please list the things you need to prepare for traveling abroad one by one, explaining why each is needed",
+    "interrupt": "Could you repeat just the point you were making?",
+    "timestamp": [
+      26.375,
+      28.655
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "travel_abroad",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_081",
+    "sample_id": "raa_A_081"
+  }
+]

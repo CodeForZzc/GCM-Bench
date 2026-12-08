@@ -50,7 +50,7 @@ async def process_single_file(input_wav: str, output_wav: str,
     interrupt_start_idx = int(interrupt_start * SEND_SAMPLE_RATE / CHUNK_SIZE)
     print(f"[INFO] Interrupt at t={interrupt_start:.2f}s (chunk idx={interrupt_start_idx})")
 
-    wav16k_path, duration = resample_to_16k(input_path)
+    wav16k_path, duration = resample_to_16k(input_path, Path(output_wav).with_name("input_16k_mono.wav"))
     chunks = load_audio_chunks(wav16k_path)
     print(f"[INFO] {len(chunks)} chunks, duration={duration:.2f}s")
 
@@ -59,7 +59,8 @@ async def process_single_file(input_wav: str, output_wav: str,
 
     recorder = SynchronizedRecorder(
         RECEIVE_SAMPLE_RATE, duration, output_wav,
-        keep_ring_buffer=True, ring_seconds=max(5.0, context_seconds),
+        keep_ring_buffer=True,
+        ring_seconds=10.5 if inject_mode == "shifted_p1" else max(5.0, context_seconds),
     )
     recorder_task = asyncio.create_task(recorder.run())
 
@@ -87,6 +88,12 @@ async def process_single_file(input_wav: str, output_wav: str,
                 recorder.interrupt()
 
                 model_audio_24k = recorder.get_recent_audio(context_seconds)
+                if inject_mode == "shifted_p1":
+                    history = recorder.get_recent_audio(10.0)
+                    window_bytes = 5 * RECEIVE_SAMPLE_RATE * 2
+                    model_audio_24k = history[:-window_bytes] if len(history) >= 2 * window_bytes else b""
+                    if not model_audio_24k:
+                        print("[Sender] Shifted replay unavailable")
                 model_audio_16k = None
                 if model_audio_24k:
                     model_audio_16k = resample_24k_to_16k(model_audio_24k)
@@ -111,12 +118,15 @@ async def process_single_file(input_wav: str, output_wav: str,
                         dur = len(prompt_v2_pcm) / 2 / SEND_SAMPLE_RATE
                         print(f"[Sender] Injecting {inject_mode}: {dur:.2f}s")
                         await session.send_audio(prompt_v2_pcm)
-                elif inject_mode == "prompt_p1":
+                elif inject_mode == "only_audio":
                     if model_audio_16k:
                         await session.send_audio(model_audio_16k)
-                    if prompt_p1_pcm:
+                elif inject_mode in ("prompt_p1", "shifted_p1"):
+                    if model_audio_16k:
+                        await session.send_audio(model_audio_16k)
+                    if prompt_p1_pcm and (inject_mode == "prompt_p1" or model_audio_16k):
                         dur = len(prompt_p1_pcm) / 2 / SEND_SAMPLE_RATE
-                        print(f"[Sender] Injecting prompt_p1: {dur:.2f}s")
+                        print(f"[Sender] Injecting {inject_mode}: {dur:.2f}s")
                         await session.send_audio(prompt_p1_pcm)
                 else:
                     if model_audio_16k:
@@ -206,7 +216,7 @@ async def batch_process(args):
     if not api_key:
         raise ValueError("DASHSCOPE_API_KEY not set. Configure in raa_bench/.env")
 
-    inject_mode = getattr(args, "inject_mode", "default")
+    inject_mode = getattr(args, "inject_mode", "prompt_p1")
     context_seconds = getattr(args, "context_seconds", 5.0)
 
     prompt_pcm = None
@@ -217,7 +227,7 @@ async def batch_process(args):
         prompt_pcm = await generate_prompt_audio()
     elif inject_mode == "prompt_v2":
         prompt_v2_pcm = await generate_prompt_v2_audio()
-    elif inject_mode == "prompt_p1":
+    elif inject_mode in ("prompt_p1", "shifted_p1"):
         prompt_p1_pcm = await generate_prompt_ablation_p1_audio()
     elif inject_mode == "prompt_p3":
         prompt_p3_pre_pcm, prompt_p3_post_pcm = (
@@ -226,17 +236,9 @@ async def batch_process(args):
 
     print(f"Inject mode: {inject_mode}, context: {context_seconds}s")
 
-    files = discover_samples(args.base_dir, args.task, args.prefix, args.sample)
-    if args.start is not None or args.end is not None:
-        start = args.start if args.start is not None else 1
-        end = args.end if args.end is not None else float("inf")
-        files = [
-            path for path in files
-            if Path(path).parent.name.rsplit("_", 1)[-1].isdigit()
-            and start <= int(Path(path).parent.name.rsplit("_", 1)[-1]) <= end
-        ]
-    if args.limit:
-        files = files[:args.limit]
+    files = discover_samples(args.base_dir, args.task, args.prefix, args.sample,
+                             start=args.start, end=args.end, limit=args.limit,
+                             sample_file=args.sample_file)
     print(f"Found {len(files)} sample(s).")
 
     success = 0
@@ -271,12 +273,9 @@ if __name__ == "__main__":
                               default_output_subdir="optimized")
     parser.add_argument(
         "--inject-mode",
-        choices=["default", "prompt_v2", "prompt_p1", "prompt_p3"],
-        default="default",
-        help=(
-            "注入模式: default=原始, prompt_v2=当前提示语, "
-            "prompt_p1=自然陈述, prompt_p3=前后包裹"
-        ),
+        choices=["default", "prompt_p1", "prompt_v2", "prompt_p3", "only_audio", "shifted_p1"],
+        default="prompt_p1",
+        help="论文主实验使用 prompt_p1，组件对照使用 only_audio 或 shifted_p1",
     )
     parser.add_argument("--context-seconds", type=float, default=5.0,
                         help="注入模型音频时长（秒），默认5.0")

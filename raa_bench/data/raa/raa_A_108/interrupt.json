@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please list the things you need to prepare for a camping trip one by one, explaining why each is important",
+    "interrupt": "Could you repeat just the point you were making?",
+    "timestamp": [
+      26.509,
+      28.79
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "go_camping",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_108",
+    "sample_id": "raa_A_108"
+  }
+]

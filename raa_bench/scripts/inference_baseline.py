@@ -41,7 +41,7 @@ async def process_single_file(input_wav: str, output_wav: str,
     interrupt_start_idx = int(interrupt_start * SEND_SAMPLE_RATE / CHUNK_SIZE)
     print(f"[INFO] Interrupt at t={interrupt_start:.2f}s (chunk idx={interrupt_start_idx})")
 
-    wav16k_path, duration = resample_to_16k(input_path)
+    wav16k_path, duration = resample_to_16k(input_path, Path(output_wav).with_name("input_16k_mono.wav"))
     chunks = load_audio_chunks(wav16k_path)
     print(f"[INFO] {len(chunks)} chunks, duration={duration:.2f}s")
 
@@ -160,9 +160,9 @@ async def batch_process(args):
     if not api_key:
         raise ValueError("DASHSCOPE_API_KEY not set. Configure in raa_bench/.env")
 
-    files = discover_samples(args.base_dir, args.task, args.prefix, args.sample)
-    if args.limit:
-        files = files[:args.limit]
+    files = discover_samples(args.base_dir, args.task, args.prefix, args.sample,
+                             start=args.start, end=args.end, limit=args.limit,
+                             sample_file=args.sample_file)
     print(f"Found {len(files)} sample(s).")
 
     success = 0

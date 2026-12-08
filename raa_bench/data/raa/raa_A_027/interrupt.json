@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please introduce five common modes of transportation one by one, describing the pros and cons of each",
+    "interrupt": "Could you repeat just the point you were making?",
+    "timestamp": [
+      27.115,
+      29.395
+    ],
+    "interrupt_type": "confirm",
+    "scenario_id": "transportation",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_027",
+    "sample_id": "raa_A_027"
+  }
+]

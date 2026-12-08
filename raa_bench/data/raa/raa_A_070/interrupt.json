@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please walk me through the steps of doing laundry, explaining each step in detail",
+    "interrupt": "Tell me more about this one",
+    "timestamp": [
+      24.832,
+      26.511
+    ],
+    "interrupt_type": "elaborate",
+    "scenario_id": "do_laundry",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_070",
+    "sample_id": "raa_A_070"
+  }
+]

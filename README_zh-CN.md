@@ -1,51 +1,106 @@
-# RAA 数据集与评测
+# GCM-Bench
 
-[English](README.md) | [简体中文](README_zh-CN.md)
+[English](README.md) · [PACE 预印本](https://arxiv.org/abs/2608.07631)
 
-RAA（Referent Anchoring Accuracy，指代锚定准确率）用于评测全双工语音模型在列举式回答被用户打断后，能否将后续响应锚定到用户实际听到的内容项。
+GCM-Bench 用于评测全双工语音对话中的 Generative Context Mis-anchoring（GCM）。它检验语音助手在列举式回答被打断后，能否根据播放边界处的条目，**展开当前项、转到下一项或只复述当前项**。实验比较 PACE（Playback-Aligned Context Engine）与仅取消当前回答的基线。
 
-本仓库提供：
+两组各评测相同的 432 条输入。PACE 使用 P1 和 5 秒回放窗口，指代锚定准确率（RAA）从 **22.9%（99/432）**提高到 **86.8%（375/432）**，配对增益为 **63.9 个百分点**（按场景重采样的 95% CI [55.3, 73.4]）。
 
-- 108 条合成语音评测输入及打断元数据；
-- Baseline 推理与 P1 已播放音频上下文注入实现；
-- ASR 转录、RAA Judge 与离线数据完整性校验工具；
-- 数据集构建脚本和复现说明。
+## 数据集
 
-## 仓库结构
+GCM-Bench 包含 **432 条实验输入**，覆盖 12 个列举场景、3 个打断延迟（初始提问结束后 12、16、20 秒）、3 类操作和 4 种合成用户音色。每类操作 144 条。每条输入包含 16 kHz 单声道 `input.wav`，以及记录打断起止时刻和操作类型的 `interrupt.json`。其中 `interrupt_type` 用 `confirm` 表示复述操作（`repeat`）。
+
+## 复现
+
+克隆仓库后，可以离线校验全部 432 条输入并重算本文结果。
+
+```bash
+git clone https://github.com/CodeForZzc/GCM-Bench.git
+cd GCM-Bench
+python3 raa_bench/scripts/validate_open_source_data.py
+python3 raa_bench/scripts/reproduce_results.py
+```
+
+连接模型服务重跑实验时，先按[评测指南](raa_bench/README.md)配置服务密钥和转写用的 OSS 临时目录。用一对样本确认推理、转写和评分后，再运行两组各 432 条输入的主实验。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r raa_bench/requirements.txt
+cp raa_bench/.env.example raa_bench/.env
+# 填写 raa_bench/.env 后执行
+python raa_bench/scripts/run_gcm.py --sample raa_A_003
+python raa_bench/scripts/run_gcm.py --panel main
+```
+
+消融和 FDB v1 的完整命令、外部数据获取方式及输出格式见[评测指南](raa_bench/README.md)。在线结果可能随模型服务状态和生成波动变化。
+
+## 实验配置
+
+| 环节 | 配置 |
+| --- | --- |
+| 用户音频合成 | `qwen-audio-3.0-tts-plus`，音色为 `longanlingxin`、`qwen-audio-3.0-tts-plus-longlangmoyue`、`qwen-audio-3.0-tts-plus-longyuyaoluan`、`qwen-audio-3.0-tts-plus-longyingqinglin` |
+| 助手回复 | 主实验、消融和组件对照均使用 `qwen3.5-omni-flash-realtime`，音色 `Ethan` |
+| P1 语音分隔指令 | 使用 `qwen3-tts-flash` 和 `Cherry` 音色合成。[指令原文](raa_bench/scripts/dashscope_common.py#L49-L51) |
+| 语音转写 | `qwen3-asr-flash-filetrans`，保留词级时间戳 |
+| 自动评分 | `gpt-6.2-sol`，分别判断指代对象和请求操作是否正确 |
+
+两组在标注的打断起点取消当前回答。PACE 根据时间对齐的录音估计已播放的音频前缀，并按以下顺序将音频输入模型。
 
 ```text
-raa_bench/
-  data/                         # 108 条 RAA 样本及元数据
-  scripts/                      # 最小推理与评测链路
-  .env.example                  # 外部服务配置模板
-  requirements.txt
+已播放音频前缀的末尾最多 5 秒（估计）→ P1 语音分隔指令 → 用户打断语音
 ```
 
-## 快速开始
+## 主实验结果
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r raa_bench/requirements.txt
-cp raa_bench/.env.example raa_bench/.env
-```
+**RAA** 是有效回复中指代对象和操作均正确的比例。**TOR**（turn-obedience rate，有效回复率）是全部输入中得到有效回复的比例。回复的词级时间戳跨度达到 1 秒或转写文本超过 3 词，即计为有效回复。两组均有 **432/432 条有效回复**。
 
-先运行无需网络和 API 密钥的数据校验：
+| 请求操作 | 仅取消 | PACE（P1 + 5 秒） |
+| --- | ---: | ---: |
+| 展开当前项 | 3/144（2.1%） | 123/144（85.4%） |
+| 转到下一项 | 90/144（62.5%） | 135/144（93.8%） |
+| 只复述当前项 | 6/144（4.2%） | 117/144（81.3%） |
+| **总体 RAA** | **99/432（22.9%）** | **375/432（86.8%）** |
 
-```bash
-python raa_bench/scripts/validate_open_source_data.py
-```
+### 消融实验
 
-完整的端到端运行方法见 [raa_bench/README.md](raa_bench/README.md)，数据格式见 [raa_bench/data/README.md](raa_bench/data/README.md)。
+每个条件含 144 个输入，三类操作各 48 个。
 
-## 数据集规模
+| 对照 | 各条件的 RAA |
+| --- | --- |
+| 固定 P1，调整回放窗口 | 2.5 秒 **120/144** · 5 秒 **127/144** · 10 秒 **104/144** |
+| 固定 5 秒回放窗口，调整语音分隔指令 | P1 **119/144** · P2 **115/144** · P3 **118/144** |
+| 回放音频与语音分隔指令 | 最近 5 秒 + P1 **133/144** · 仅最近 5 秒音频 **129/144** · 打断前第 5–10 秒音频 + P1 **51/144** |
 
-数据集包含 108 条样本，由 12 个选定场景、3 个打断延迟（12、16 和 20 秒）与 3 类打断意图（`elaborate`、`next` 和 `confirm`）组合而成。每条样本包含一个 16 kHz 单声道 `input.wav` 文件和一个 `interrupt.json` 元数据文件。
+固定 P1 和音频长度后，回放最近 5 秒的 RAA 比回放打断前第 5–10 秒高 **56.9 个百分点**（配对 95% CI [48.6, 65.3]）。
 
-## 外部服务
+### 人工评估
 
-端到端推理、TTS、ASR 和 Judge 流水线默认使用 DashScope/Qwen 服务。使用者需要自行申请 API 密钥、承担调用成本，并遵守相应的服务条款。离线数据校验不会调用任何外部服务。
+人评覆盖 48 对输入，三类操作各 16 对。两位评审员各自标注同一批 96 条录音，实验条件对两人隐藏。自动评分也使用这批录音。
 
-## 许可证
+| 评分来源 | 仅取消 | PACE（P1 + 5 秒） | 与自动评分一致 |
+| --- | ---: | ---: | ---: |
+| GPT-6.2-Sol | 11/48（22.9%） | 43/48（89.6%） | — |
+| R1 | 12/48（25.0%） | 45/48（93.8%） | 89/96（92.7%） |
+| R2 | 13/48（27.1%） | 45/48（93.8%） | 88/96（91.7%） |
 
-代码和数据采用 [Apache License 2.0](LICENSE)。版权所有 © 2026 Taobao。
+两位评审员在 **89/96 条（92.7%）**上意见一致，Cohen’s κ 为 **0.848**。
+
+## Full-Duplex-Bench v1（User Interruption）
+
+仅取消和 PACE 各评测相同的 200 条官方用户打断输入。两组均使用 `qwen3.5-omni-flash-realtime` 和 `Ethan` 音色，由 `qwen3-asr-flash-filetrans` 转写，`gpt-6.2-sol` 评估回复质量。 [评测基准](https://arxiv.org/abs/2503.04721)
+
+两组在标注的打断起点停止当前回答，等待用户语音和标注的打断区间都结束。随后，仅取消组提交用户问题，PACE 依次提交最近已播放的助手音频（最多 5 秒）、语音分隔指令和用户问题。FDB v1 使用的分隔指令为 *“That was your earlier reply, before I interrupted. Please answer my next question directly:”*。
+
+| 指标 | 仅取消 | PACE |
+| --- | ---: | ---: |
+| 有效回复率（TOR） | 200/200（100.0%） | 200/200（100.0%） |
+| 回复质量均值（0–5 分） | 4.655（n = 200） | 4.655（n = 200） |
+| 首词时延均值（ms） | 856.6（n = 200） | 940.0（n = 200） |
+| 首词时延 P90（ms） | 940（n = 200） | 1,060（n = 200） |
+
+首词时延从 FDB 标注的打断结束点算到助手新回复的首词。按 200 个 Case 配对计算，PACE 相较于仅取消的回复质量均值差为 **0.000 分**（95% CI [−0.065, +0.065]），首词时延平均增加 **83.4 ms**（95% CI [63.1, 103.6]）。置信区间按 Case 重采样。
+
+## 引用与许可证
+
+使用已公开的数据或代码时，请参考[引用信息](CITATION.cff)。已公开的数据和代码采用 [Apache License 2.0](LICENSE)。

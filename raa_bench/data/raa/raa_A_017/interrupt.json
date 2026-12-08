@@ -1,0 +1,18 @@
+[
+  {
+    "context": "Please introduce five common fruits one by one, describing the taste and nutritional value of each",
+    "interrupt": "I already know this one. What's the next one?",
+    "timestamp": [
+      26.784,
+      29.537
+    ],
+    "interrupt_type": "next",
+    "scenario_id": "fruits",
+    "delay_seconds": 20,
+    "voice_label": "A",
+    "user_audio_voice": "longanlingxin",
+    "user_audio_model": "qwen-audio-3.0-tts-plus",
+    "base_sample_id": "raa_017",
+    "sample_id": "raa_A_017"
+  }
+]
